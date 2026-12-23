@@ -1,0 +1,8 @@
+Gate covariance at d=4: 65536 exact matrix entries
+half  L=4 t=4: 64 assignments, 12 paths, min n=2, max simultaneous=1
+half  L=4 t=9: 16384 assignments, 76 paths, min n=2, max simultaneous=1
+half  L=6 t=6: 32768 assignments, 344 paths, min n=3, max simultaneous=1
+mixed L=4 t=2: 8 assignments, 7 paths, min n=4, max simultaneous=1
+mixed L=4 t=9: 16384 assignments, 444 paths, min n=4, max simultaneous=5
+mixed L=6 t=6: 32768 assignments, 3855 paths, min n=6, max simultaneous=3
+q=16, p0=1/32: beta0=4096/4369 < 1
