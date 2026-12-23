@@ -1,0 +1,2 @@
+24 exact checks of dual boxes, gate links, side slots and exits
+L=t=4: 64 cuts vs dual distances on all 4096 edge masks

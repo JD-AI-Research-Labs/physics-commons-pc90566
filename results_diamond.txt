@@ -1,0 +1,6 @@
+Square b=1: 16 exact recursion tests, absolute sum 8/3
+Square b=2: 256 exact recursion tests, absolute sum 3616/625
+Square b=3: 4096 exact recursion tests, absolute sum 16653184/2109375
+Square b=4: 65536 exact recursion tests, absolute sum 110478113762816/12359619140625
+Triangle m=4: 64 assignments, 12 paths, min n=2
+Triangle m=6: 32768 assignments, 372 paths, min n=3

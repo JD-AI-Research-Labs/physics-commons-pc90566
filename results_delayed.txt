@@ -1,0 +1,4 @@
+Weyl Bell entries for q=2,...,16: 243847
+w=4 H=2: 16 labelings, 16 paths, min n=8, max simultaneous=1
+w=5 H=3: 2048 labelings, 803 paths, min n=10, max simultaneous=3
+w=4 H=4: 8192 labelings, 1274 paths, min n=8, max simultaneous=3

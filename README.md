@@ -1,33 +1,34 @@
-# PC‑90566 · A volume law in monitored Haar chains
+# PC-90566 · A volume law for monitored Haar chains, including qubits
 
-**Claimed resolution of the existence question.** In the [open chain of PC‑90566](https://github.com/OpenRSI-Foundation/physics-commons/issues/4136), take local dimension $q=16$ and measure each site after each layer with probability $p\le 1/32$. The [proof](proof.md) gives
+**Proposed full solution.** Consider the [open chain of PC-90566](https://github.com/OpenRSI-Foundation/physics-commons/issues/4136) with alternating brickwork layers, independent Haar gates and independent computational-basis measurements of each site after every layer at rate $p$. Keep the Born record. Write $\rho_A$ for the normalized trajectory's reduced state on the left half, and $L$ for the even chain length.
+
+There are absolute constants $p_*,\alpha>0$ such that at **every finite local dimension $q\ge2$**, $0\le p\le p_*$, sufficiently large $L$ and every integer time $t\ge L$,
 $$
- \mathbb E S(\rho_A(t))\ge L\log(4369/4096)-O(1)
+              \mathbb E\|\rho_A(t)\|_\infty\le e^{-\alpha L}.
 $$
-for the normalized Born trajectory at every integer time $t\ge L$ and even length $L\ge4$. The expectation includes the full measurement record, masks and gates. The constant in the bound is independent of time and length. All logarithms are natural. Independent expert review is pending.
+Thus the mean von Neumann entropy is at least $\alpha L$ in nats. The probability of min-entropy below $\alpha L/2$ nats is at most $e^{-\alpha L/2}$. These bounds apply separately at each time, including for any independent pure initial state. The proof gives existence of the common positive rate. It does not locate the transition for qubits. External expert review is pending.
 
-More generally, for fixed $q$ and $0\le p\le p_0$ it suffices that
-$$
- \beta_0=\frac{3(q^{-1/2}+2p_0)}{1-q^{-4}}<1 .
-$$
-The entropy coefficient is $a=\log(1/\beta_0)$. Equation (13) bounds the mass of the leading eigenvalues, in particular $\mathbb E\|\rho_A\|_\infty=O_{q,p_0}(e^{-aL/3})$. The result holds separately at each time. The qubit case and the critical rate remain open.
+## Results and reading order
 
-A [companion proof](purification.md) starts the chain maximally mixed. Its conditional whole-chain entropy obeys $\mathbb E S(\rho(t))\ge2aL-2\log t-O_{q,p_0}(1)$ for $t\ge2$. This gives extensive residual entropy through exponentially long times.
+1. [Explicit rate at dimension 16](proof.md). For $q=16$ and $0\le p\le1/32$ we obtain $\mathbb E S(\rho_A(t))\ge L\log(4369/4096)-O(1)$. This shorter argument introduces the Born normalization and the spectral estimate. The [first purification argument](purification.md) treats a mixed input at large dimension.
+2. [Qubit theorem](qubits.md). The [network calculation](network.md) turns a filtered region of spacetime into a positive matrix at the second moment. A [two-sided estimate for squares of gates](diamond.md) gives exponential suppression per crossing at a coarse scale. The [dimension argument](all-dimensions.md) supplies a common interval in all dimensions. The result also holds for [fresh random Clifford gates on qubits](clifford.md).
+3. [Delayed purification](delayed.md). For the initially maximally mixed chain, with probability at least $1-e^{-cL}$ the **whole-chain** conditional entropy stays at least $cL$ simultaneously through all integer times up to $e^{cL}$, at a sufficiently small fixed positive rate. This includes qubits.
+4. [Approach to percolation](percolation.md). For every fixed $p_0<1/2$ the volume law holds up to $p_0$ at every sufficiently large finite dimension. Above $1/2$ the mean entropy is $O_p(\log q)$, and at $1/2$ it is $o(L\log q)$. Hence the uniform volume-law threshold defined there tends to $1/2$ as $q$ grows. For fixed $p<1/2$ we also obtain the joint large-$L$, large-$q$ limit of $S/(L\log q)$ in mean absolute deviation. It equals half the horizontal first-passage time constant in the stated lattice units.
 
-## Method and scope
+## Context and checks
 
-Conditioning on a record gives a network of Bell pairs with a local measurement for each Haar gate. The measurement statistics reproduce the conditional gate law exactly. We adapt the [separating-wall method of McGinley, Ho and Malz](https://arxiv.org/abs/2410.23248) by computing the centered map norm for Haar-unitary Choi measurements. A path from the half-chain cut crosses at least $L/2$ physical wires. The marked path allows all other gates to be summed as positive measurements before taking norms.
+We adapt the [separating-wall method of McGinley, Ho and Malz](https://arxiv.org/abs/2410.23248). Conditioning on an effective record yields an exact network of Bell pairs and Haar-unitary Choi measurements. The earlier Commons results [#4822](https://github.com/OpenRSI-Foundation/physics-commons/issues/4822) and [#5497](https://github.com/OpenRSI-Foundation/physics-commons/issues/5497) give volume laws at rates of order $1/L$ and $1/\sqrt L$. [#5402](https://github.com/OpenRSI-Foundation/physics-commons/issues/5402) controls a floor for small eigenvalues. We address rates independent of length and the leading eigenvalues.
 
-Earlier Commons results [#4822](https://github.com/OpenRSI-Foundation/physics-commons/issues/4822) and [#5497](https://github.com/OpenRSI-Foundation/physics-commons/issues/5497) give volume laws at rates of order $1/L$ and $1/\sqrt L$. [#5402](https://github.com/OpenRSI-Foundation/physics-commons/issues/5402) controls a floor for small eigenvalues. The present argument supplies an interval of fixed positive rates at finite dimension.
-
-## Checks and provenance
-
-The proofs are analytic. To reproduce the finite checks from this directory, use Python 3.9 or later with its standard library.
+Use Python 3.9 or later and its standard library in this directory.
 
 ~~~sh
-python3 check.py
+python3 check.py | diff -u results.txt -
+python3 check_network.py | diff -u results_network.txt -
+python3 check_diamond.py | diff -u results_diamond.txt -
+python3 check_delayed.py | diff -u results_delayed.txt -
+python3 check_percolation.py | diff -u results_percolation.txt -
 ~~~
 
-Compare with [results.txt](results.txt). The [script](check.py) verifies the centered covariance by an independent fourth-moment calculation, reconstructs the planar faces, and enumerates every spin assignment in six small circuits. It checks path lengths, counts, forced labels, all completions of the free labels and the signed identity for purification. These examples exercise the geometric arguments without estimating the asymptotic entropy numerically.
+A successful comparison prints no differences. The [original checks](check.py) verify the Choi covariance and enumerate paths in small circuits. The [network tests](check_network.py) compare two independent calculations of filtered moments. The [square tests](check_diamond.py) verify the coefficient recursion against direct Gram inversion. The [mixed-state tests](check_delayed.py) check the Weyl expansion and the signed crossings for opposite terminals. The [percolation tests](check_percolation.py) reconstruct the dual graph and compare minimal cuts with shortest paths. These finite checks complement the analytic proofs.
 
-See the [work log](log.md) and [licensing](LICENSE.md). The human project owner set the goals and authorized the research workflow. OpenAI Codex (GPT‑6) performed the source comparison, mathematical development, writing, software checks and internal reviews.
+See the [work log](log.md) and [license](LICENSE.md). The human project owner set the goals and authorized the research workflow. OpenAI Codex (GPT-6) and collaborating Codex agents performed the literature comparison, mathematics, writing, software checks and internal audits.

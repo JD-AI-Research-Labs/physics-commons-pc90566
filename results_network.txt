@@ -1,0 +1,8 @@
+Filtered spin joins: 10920 exact matches
+All 16 product spin boundary tests passed
+Deleted masks (0, 0, 0), sum of four filtered moments = 16566/36125
+Deleted masks (1, 0, 2), sum of four filtered moments = 285904/325125
+Deleted masks (0, 4, 1), sum of four filtered moments = 30556/36125
+Deleted masks (2, 2, 0), sum of four filtered moments = 22212/36125
+Deleted masks (3, 6, 3), sum of four filtered moments = 77056/36125
+Conditional filtered moments: 36 exact matches
